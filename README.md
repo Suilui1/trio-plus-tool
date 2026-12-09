@@ -21,6 +21,18 @@ backs up, it writes nothing to the card.
 
 ![Window on Windows](docs/fenster-windows.png)
 
+## Self-test
+
+The path "open file → export WAV" can be measured without a mouse — the program
+presses its own buttons and only replaces the file dialog:
+
+```
+python3 trio.py --selbsttest SONG.tlsd /tmp/probe.wav
+```
+
+Expected: "Datei geöffnet: ja" and "WAV geschrieben: ja". Measured on macOS,
+Windows 10 and Ubuntu 26.04 — the same WAV (7,701,544 bytes) every time.
+
 ## Tested on
 
 | System | What was measured |

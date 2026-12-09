@@ -21,6 +21,18 @@ Sie liest und sichert, sie schreibt nichts auf die Karte.
 
 ![Fenster unter Windows](docs/fenster-windows.png)
 
+## Selbsttest
+
+Der Weg »Datei öffnen → WAV ausgeben« läßt sich ohne Maus nachmessen — das
+Programm drückt dabei seine eigenen Knöpfe und ersetzt nur den Dateidialog:
+
+```
+python3 trio.py --selbsttest SONG.tlsd /tmp/probe.wav
+```
+
+Erwartet: »Datei geöffnet: ja« und »WAV geschrieben: ja«. Gemessen auf macOS,
+Windows 10 und Ubuntu 26.04 — jedes Mal dieselbe WAV (7.701.544 Bytes).
+
 ## Geprüft auf
 
 | System | Was gemessen wurde |

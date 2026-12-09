@@ -105,8 +105,14 @@ def sichern(pfad, ziel):
             os.path.getsize(ziel), summe.hexdigest())
 
 
-def fenster():
-    """Kleines Fenster — Deutsch und Englisch, sonst nichts."""
+def fenster(selbsttest=None):
+    """Kleines Fenster — Deutsch und Englisch, sonst nichts.
+
+    `selbsttest` ist ein Paar (Eingabedatei, Zieldatei): Dann drückt das
+    Programm seine eigenen Knöpfe, ersetzt nur die Dateidialoge und prüft das
+    Ergebnis. Damit läßt sich der Weg »Datei öffnen → WAV ausgeben« auf jedem
+    System ohne Maus nachmessen.
+    """
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
 
@@ -146,6 +152,12 @@ def fenster():
 
     wurzel = tk.Tk()
     w = texte["de"]
+    if selbsttest:
+        # Nur die Dialoge werden ersetzt — die Rückrufe sind dieselben wie beim Klick.
+        filedialog.askopenfilename = lambda **k: selbsttest[0]
+        filedialog.asksaveasfilename = lambda **k: selbsttest[1]
+        messagebox.showinfo = lambda *a, **k: None
+        messagebox.showerror = lambda *a, **k: print("FEHLER:", a[-1])
     wurzel.title(w["titel"])
     wurzel.geometry("760x420")
 
@@ -249,6 +261,17 @@ def fenster():
                command=lambda: sprache_setzen("de")).pack(side="right")
     ttk.Button(oben, text="EN", width=4,
                command=lambda: sprache_setzen("en")).pack(side="right", padx=4)
+    if selbsttest:
+        def lauf():
+            knopf_oeffnen.invoke()          # derselbe Rückruf wie beim Klick
+            inhalt = anzeige.get("1.0", "end")
+            knopf_wav.invoke()
+            da = os.path.exists(selbsttest[1])
+            print("  Datei geöffnet:      %s" % ("ja" if "Ton ab" in inhalt else "NEIN"))
+            print("  WAV geschrieben:     %s (%d Bytes)"
+                  % ("ja" if da else "NEIN", os.path.getsize(selbsttest[1]) if da else 0))
+            wurzel.destroy()
+        wurzel.after(400, lauf)
     wurzel.mainloop()
 
 
@@ -266,6 +289,8 @@ def main(argv):
         dauer = als_wav(daten, info["beginn"], argv[3])
         print("geschrieben: %s (%.1f s)" % (argv[3], dauer))
         return 0
+    if len(argv) > 1 and argv[1] == "--selbsttest":
+        return fenster(selbsttest=(argv[2], argv[3])) or 0
     if len(argv) > 1 and argv[1] == "--sichern":
         ok, groesse, summe = sichern(argv[2], argv[3])
         print("%s · %.1f MB · SHA-256 %s" % ("geprüft" if ok else "ABWEICHUNG",
