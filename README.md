@@ -17,6 +17,16 @@ backs up, it writes nothing to the card.
 - Separate the tracks (drums, bass, guitar). They are interleaved, and we do not
   yet know which is which.
 
+## Tested on
+
+| System | What was measured |
+|---|---|
+| macOS 27 | window seen, three sample songs read, WAV written |
+| Windows 10, Python 3.12.10, Tk 8.6 | song read (audio at 170,804), WAV 87.3 s, window builds |
+| Ubuntu 26.04, Tk 8.6 | song read (audio at 170,804), WAV 87.3 s, window runs (virtual display) |
+
+Identical values everywhere — the file is read the same way on all three systems.
+
 ## Running it
 
 | System | How |

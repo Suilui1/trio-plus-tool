@@ -17,6 +17,16 @@ Sie liest und sichert, sie schreibt nichts auf die Karte.
 - Die Spuren einzeln ausgeben (Schlagzeug, Baß, Gitarre). Sie liegen
   verschachtelt; welche Spur welche ist, wissen wir noch nicht.
 
+## Geprüft auf
+
+| System | Was gemessen wurde |
+|---|---|
+| macOS 27 | Fenster gesehen, drei Beispielsongs gelesen, WAV ausgegeben |
+| Windows 10, Python 3.12.10, Tk 8.6 | Song gelesen (Ton ab 170.804), WAV 87,3 s, Fenster baut auf |
+| Ubuntu 26.04, Tk 8.6 | Song gelesen (Ton ab 170.804), WAV 87,3 s, Fenster läuft (virtueller Bildschirm) |
+
+Überall dieselben Werte — die Datei wird auf allen drei Systemen gleich gelesen.
+
 ## Starten
 
 | System | Aufruf |
