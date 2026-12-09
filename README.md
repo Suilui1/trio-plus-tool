@@ -17,6 +17,10 @@ backs up, it writes nothing to the card.
 - Separate the tracks (drums, bass, guitar). They are interleaved, and we do not
   yet know which is which.
 
+![Window on Ubuntu](docs/fenster-linux.png)
+
+![Window on Windows](docs/fenster-windows.png)
+
 ## Tested on
 
 | System | What was measured |

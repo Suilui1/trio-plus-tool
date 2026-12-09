@@ -17,6 +17,10 @@ Sie liest und sichert, sie schreibt nichts auf die Karte.
 - Die Spuren einzeln ausgeben (Schlagzeug, Baß, Gitarre). Sie liegen
   verschachtelt; welche Spur welche ist, wissen wir noch nicht.
 
+![Fenster unter Ubuntu](docs/fenster-linux.png)
+
+![Fenster unter Windows](docs/fenster-windows.png)
+
 ## Geprüft auf
 
 | System | Was gemessen wurde |
